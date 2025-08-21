@@ -1,0 +1,46 @@
+server:
+  port: 8083
+
+api:
+  gateway:
+    url: http://localhost:8080
+
+eureka:
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Circuit Breaker Configuration
+resilience4j:
+  circuitbreaker:
+    instances:
+      product-service:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        permitted-number-of-calls-in-half-open-state: 3
+      order-service:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    instances:
+      product-service:
+        max-attempts: 3
+        wait-duration: 1000
+      order-service:
+        max-attempts: 3
+        wait-duration: 1000
+
+logging:
+  level:
+    com.ecommerce.client: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+
