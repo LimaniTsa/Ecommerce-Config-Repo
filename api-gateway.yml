@@ -5,37 +5,25 @@ spring:
   cloud:
     gateway:
       routes:
-        # Authentication Service Routes
         - id: auth-service
           uri: lb://auth-service
           predicates:
             - Path=/api/auth/**
           filters:
-            - StripPrefix=0
+            - name: CircuitBreaker
+              args:
+                name: auth-service-cb
+                fallbackUri: forward:/fallback/auth-service
         
-        # Product Service Routes  
         - id: product-service
           uri: lb://product-service
           predicates:
             - Path=/api/products/**
-          filters:
-            - StripPrefix=0
             
-        # Order Service Routes
         - id: order-service
           uri: lb://order-service
           predicates:
             - Path=/api/orders/**
-          filters:
-            - StripPrefix=0
-            
-        # Client Application Routes
-        - id: client-application
-          uri: lb://client-application
-          predicates:
-            - Path=/api/client/**
-          filters:
-            - StripPrefix=0
 
       default-filters:
         - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
@@ -56,3 +44,4 @@ eureka:
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.route.RouteDefinitionLocator: INFO
