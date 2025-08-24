@@ -20,10 +20,21 @@ eureka:
   instance:
     prefer-ip-address: true
 
-app:
-  jwtSecret: mySecretKey
-  jwtExpirationMs: 86400000
+# JWT Configuration
+jwt:
+  secret: authSecretKey123456789
+  expirationMs: 86400000
 
 logging:
   level:
     com.ecommerce.auth: DEBUG
+    org.springframework.security: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
