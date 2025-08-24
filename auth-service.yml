@@ -22,7 +22,7 @@ eureka:
 
 # JWT Configuration
 jwt:
-  secret: authSecretKey123456789
+  secret: myVeryLongSecretKeyThatIsAtLeast32Characters1234567890
   expirationMs: 86400000
 
 logging:
